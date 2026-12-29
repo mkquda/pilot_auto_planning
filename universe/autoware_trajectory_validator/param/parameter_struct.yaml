@@ -832,10 +832,10 @@ validator:
       height_threshold_m:
         type: double
         default_value: 0.0
-        description: a boundary lower than this height uses the footprint with footprint_offset. The boundary height is the boundary z at the point closest to the trajectory point, minus the z of the trajectory point. The value 0.0 turns this off [m]
+        description: a boundary lower than this height uses the footprint with footprint_offset. The boundary height is the boundary z at the point closest to the trajectory point, minus the z of the trajectory point. The value 0.0 turns this off [m]. Applied when the checker is constructed; a later update is ignored
         validation:
           gt_eq<>: [0.0]
-        read_only: false
+        read_only: true
       footprint_offset:
         front_m:
           type: double

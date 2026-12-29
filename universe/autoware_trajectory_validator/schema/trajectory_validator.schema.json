@@ -922,7 +922,7 @@
               "properties": {
                 "height_threshold_m": {
                   "type": "number",
-                  "description": "A boundary lower than this height uses the footprint with footprint_offset. The value 0.0 turns this off [m].",
+                  "description": "A boundary lower than this height uses the footprint with footprint_offset. The value 0.0 turns this off [m]. Applied when the checker is constructed; a later update is ignored.",
                   "default": 0.0,
                   "minimum": 0.0
                 },

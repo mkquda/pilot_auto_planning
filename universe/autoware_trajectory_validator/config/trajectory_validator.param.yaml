@@ -198,7 +198,7 @@
       lateral_margin_m: 0.01
       longitudinal_margin_m: 1.0
       low_boundary:
-        height_threshold_m: 0.0
+        height_threshold_m: 0.0 # [m] load-time only. A lower boundary uses footprint_offset. 0.0 turns this off
         footprint_offset:
           front_m: 0.0
           rear_m: 0.0

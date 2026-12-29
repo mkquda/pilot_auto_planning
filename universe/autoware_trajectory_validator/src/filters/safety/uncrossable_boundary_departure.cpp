@@ -101,6 +101,8 @@ void UncrossableBoundaryDepartureFilter::update_parameters(const validator::Para
   params_.boundary_types_to_detect = params.boundary_departure.boundary_types;
 
   const auto & low_boundary = params.boundary_departure.low_boundary;
+  // The checker keeps the height threshold from construction. Copying it here still supplies the
+  // value used when the checker is created on the first map.
   params_.low_boundary.height_threshold_m = low_boundary.height_threshold_m;
   params_.low_boundary.footprint_offset.front_m = low_boundary.footprint_offset.front_m;
   params_.low_boundary.footprint_offset.rear_m = low_boundary.footprint_offset.rear_m;
