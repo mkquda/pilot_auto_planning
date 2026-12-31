@@ -21,6 +21,7 @@
 
 #include <gtest/gtest.h>
 #include <lanelet2_core/LaneletMap.h>
+#include <lanelet2_core/primitives/Lanelet.h>
 #include <lanelet2_core/primitives/LineString.h>
 
 #include <limits>
@@ -60,6 +61,17 @@ std::shared_ptr<lanelet::LaneletMap> create_map_with_left_border(const double bo
   lanelet::LineString3d border(lanelet::utils::getId(), {p1, p2});
   border.attributes()[lanelet::AttributeName::Type] = "road_border";
   map->add(border);
+
+  // The border sits on the left bound of a road at z = 0.0, so a low-boundary lookup succeeds.
+  lanelet::Point3d left0(lanelet::utils::getId(), -100.0, 2.0, 0.0);
+  lanelet::Point3d left1(lanelet::utils::getId(), 100.0, 2.0, 0.0);
+  lanelet::Point3d right0(lanelet::utils::getId(), -100.0, -2.0, 0.0);
+  lanelet::Point3d right1(lanelet::utils::getId(), 100.0, -2.0, 0.0);
+  lanelet::LineString3d left(lanelet::utils::getId(), {left0, left1});
+  lanelet::LineString3d right(lanelet::utils::getId(), {right0, right1});
+  lanelet::Lanelet road(lanelet::utils::getId(), left, right);
+  road.attributes()[lanelet::AttributeName::Subtype] = "road";
+  map->add(road);
   return map;
 }
 
