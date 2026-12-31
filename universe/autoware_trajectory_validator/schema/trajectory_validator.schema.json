@@ -918,7 +918,7 @@
             },
             "low_boundary": {
               "type": "object",
-              "description": "Footprint selection for boundaries that are lower than a height threshold, such as curbs. The boundary height is the boundary z at the point closest to the trajectory point, minus the z of the trajectory point.",
+              "description": "Footprint selection for boundaries that are lower than a height threshold, such as curbs. The boundary height is the segment z minus the z of the associated lanelet centerline.",
               "properties": {
                 "height_threshold_m": {
                   "type": "number",
